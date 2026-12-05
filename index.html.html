@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101c32">
+  <meta name="description" content="The personal portfolio of Ahmad Firdaus, Computer Science student at Universiti Teknikal Malaysia Melaka.">
+  <title>Ahmad Firdaus | Personal Portfolio</title>
+  <style>
+    :root {
+      --navy: #101c32;
+      --navy-2: #172943;
+      --blue: #6ea8fe;
+      --cyan: #7dd3fc;
+      --ink: #172033;
+      --muted: #68758a;
+      --paper: #f5f7fb;
+      --white: #fff;
+      --line: #e5eaf2;
+      --shadow: 0 18px 50px rgba(16, 28, 50, .10);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--paper); color: var(--ink); line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1120px, calc(100% - 44px)); margin: auto; }
+    .nav-wrap { position: sticky; top: 0; z-index: 10; background: rgba(16,28,50,.94); backdrop-filter: blur(14px); }
+    nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; color: white; }
+    .brand { font-weight: 800; letter-spacing: .04em; font-size: 1rem; }
+    .brand span { color: var(--cyan); }
+    .nav-links { display: flex; align-items: center; gap: 27px; list-style: none; font-size: .9rem; color: #d5deeb; }
+    .nav-links a:hover { color: var(--cyan); }
+    .menu-btn { display: none; border: 1px solid #52627a; color: white; background: transparent; padding: 8px 12px; border-radius: 10px; font-size: 1rem; }
+    .hero { color: white; background: radial-gradient(circle at 82% 18%, rgba(110,168,254,.22), transparent 28%), linear-gradient(135deg, #101c32 0%, #172943 65%, #1c3b5b 100%); overflow: hidden; }
+    .hero-inner { min-height: 610px; display: grid; grid-template-columns: 1.2fr .8fr; align-items: center; gap: 60px; padding-top: 68px; padding-bottom: 78px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--cyan); font-size: .78rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 20px; }
+    .eyebrow:before { content: ""; width: 28px; height: 2px; background: var(--cyan); }
+    h1 { font-size: clamp(2.7rem, 6vw, 5rem); line-height: 1.06; letter-spacing: -.055em; max-width: 720px; }
+    h1 span { color: var(--cyan); }
+    .hero-copy { color: #c5d1e0; font-size: 1.08rem; max-width: 590px; margin: 24px 0 30px; }
+    .actions { display: flex; gap: 13px; flex-wrap: wrap; }
+    .btn { display: inline-flex; justify-content: center; align-items: center; padding: 12px 20px; border-radius: 999px; font-weight: 750; font-size: .92rem; transition: transform .2s, box-shadow .2s, background .2s; }
+    .btn:hover { transform: translateY(-3px); }
+    .btn-primary { background: var(--cyan); color: #102039; box-shadow: 0 10px 25px rgba(125,211,252,.2); }
+    .btn-outline { border: 1px solid rgba(255,255,255,.35); color: white; }
+    .portrait-shell { position: relative; width: min(340px, 100%); justify-self: center; }
+    .portrait-shell:before { content: ""; position: absolute; inset: 22px -18px -18px 22px; border: 1px solid rgba(125,211,252,.55); border-radius: 30px; }
+    .portrait { position: relative; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 22%; border-radius: 30px; border: 7px solid rgba(255,255,255,.10); box-shadow: 0 25px 70px rgba(0,0,0,.35); }
+    .portrait-tag { position: absolute; left: -25px; bottom: 28px; padding: 13px 17px; border-radius: 14px; background: white; color: var(--navy); box-shadow: var(--shadow); font-size: .8rem; font-weight: 800; }
+    .section { padding: 92px 0; }
+    .section-head { max-width: 650px; margin-bottom: 38px; }
+    .kicker { color: #3778b9; font-size: .76rem; font-weight: 850; letter-spacing: .16em; text-transform: uppercase; }
+    h2 { color: var(--navy); font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; letter-spacing: -.04em; margin-top: 9px; }
+    .section-intro { color: var(--muted); margin-top: 14px; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .panel { background: white; border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; box-shadow: 0 8px 30px rgba(16,28,50,.04); }
+    .panel h3 { color: var(--navy); font-size: 1.08rem; margin-bottom: 10px; }
+    .panel p { color: var(--muted); }
+    .fact-list { display: grid; gap: 14px; }
+    .fact { display: flex; justify-content: space-between; gap: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--line); font-size: .92rem; }
+    .fact:last-child { border: 0; padding-bottom: 0; }
+    .fact strong { color: var(--navy); }
+    .fact span { color: var(--muted); text-align: right; }
+    .timeline { display: grid; gap: 17px; }
+    .timeline-card { display: grid; grid-template-columns: 155px 1fr; gap: 22px; padding: 25px 27px; background: white; border: 1px solid var(--line); border-radius: 18px; }
+    .timeline-date { color: #3778b9; font-weight: 850; font-size: .9rem; }
+    .timeline-card h3 { color: var(--navy); font-size: 1.05rem; margin-bottom: 4px; }
+    .timeline-card p { color: var(--muted); font-size: .94rem; }
+    .subtle { color: #8793a5 !important; font-size: .84rem !important; margin-top: 4px; }
+    .experience-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .experience-card { background: white; border: 1px solid var(--line); border-radius: 20px; padding: 25px; transition: transform .2s, box-shadow .2s; }
+    .experience-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+    .number { color: #75a8df; font-size: .8rem; font-weight: 900; letter-spacing: .12em; }
+    .experience-card h3 { color: var(--navy); margin: 14px 0 8px; font-size: 1.08rem; }
+    .experience-card p { color: var(--muted); font-size: .92rem; }
+    .strengths { display: flex; flex-wrap: wrap; gap: 11px; }
+    .chip { border: 1px solid #dbe5f1; background: white; color: #34506f; border-radius: 999px; padding: 10px 16px; font-weight: 700; font-size: .88rem; }
+    .contact { background: var(--navy); color: white; }
+    .contact h2 { color: white; }
+    .contact .section-intro { color: #c2cfdf; }
+    .contact-card { margin-top: 30px; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; padding: 28px; border: 1px solid rgba(255,255,255,.17); background: rgba(255,255,255,.06); border-radius: 20px; }
+    .contact-details { display: grid; gap: 7px; color: #d7e2ef; font-size: .95rem; }
+    .contact-details strong { color: white; display: inline-block; min-width: 74px; }
+    footer { background: #0b1424; color: #91a0b4; padding: 22px 0; font-size: .82rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    @media (max-width: 780px) {
+      .hero-inner { grid-template-columns: 1fr; gap: 45px; padding-top: 62px; text-align: center; }
+      .hero-copy { margin-left: auto; margin-right: auto; }
+      .eyebrow { justify-content: center; }
+      .actions { justify-content: center; }
+      .portrait-shell { width: min(285px, 78%); }
+      .about-grid, .experience-grid { grid-template-columns: 1fr; }
+      .timeline-card { grid-template-columns: 1fr; gap: 7px; }
+      .section { padding: 70px 0; }
+      .nav-links { display: none; position: absolute; top: 76px; left: 0; right: 0; padding: 18px 22px 22px; background: var(--navy); flex-direction: column; align-items: flex-start; gap: 15px; }
+      .nav-links.open { display: flex; }
+      .menu-btn { display: inline-block; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <div class="nav-wrap">
+    <nav class="container" aria-label="Main navigation">
+      <a class="brand" href="#home">AF<span>.</span></a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#strengths">Strengths</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <header class="hero" id="home">
+    <div class="container hero-inner">
+      <div>
+        <div class="eyebrow">Personal Portfolio</div>
+        <h1>Ahmad Firdaus<br><span>Mohamad Nor Bakri</span></h1>
+        <p class="hero-copy">Computer Science student specialising in Software Development at Universiti Teknikal Malaysia Melaka. Curious, adaptable and ready to keep learning.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#contact">Get in touch</a>
+          <a class="btn btn-outline" href="#education">Explore my background</a>
+        </div>
+      </div>
+      <div class="portrait-shell">
+        <img class="portrait" src="rkd_Gambar_PL.jpeg" alt="Portrait of Ahmad Firdaus">
+        <div class="portrait-tag">Computer Science Student</div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">A little about me</div>
+          <h2>Building knowledge.<br>Growing through experience.</h2>
+          <p class="section-intro">I am an undergraduate in Computer Science (Software Development) with academic experience and practical exposure to customer service, factory work and retail operations.</p>
+        </div>
+        <div class="about-grid">
+          <article class="panel">
+            <h3>My profile</h3>
+            <p>I enjoy learning, adapting to new environments and working with others. My different work experiences have helped me appreciate responsibility, communication and the importance of contributing to a team.</p>
+          </article>
+          <article class="panel">
+            <h3>Quick information</h3>
+            <div class="fact-list">
+              <div class="fact"><strong>Field</strong><span>Software Development</span></div>
+              <div class="fact"><strong>University</strong><span>UTeM</span></div>
+              <div class="fact"><strong>Matriculation CGPA</strong><span>3.89</span></div>
+              <div class="fact"><strong>MUET</strong><span>Band 3.5</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="education" style="background:#edf2f8">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Academic background</div>
+          <h2>Education</h2>
+          <p class="section-intro">My academic journey and qualifications.</p>
+        </div>
+        <div class="timeline">
+          <article class="timeline-card">
+            <div class="timeline-date">2024 – Present</div>
+            <div><h3>Bachelor of Computer Science (Software Development) with Honours</h3><p>Universiti Teknikal Malaysia Melaka (UTeM)</p></div>
+          </article>
+          <article class="timeline-card">
+            <div class="timeline-date">2024</div>
+            <div><h3>Matriculation</h3><p>Kolej Matrikulasi Perak</p><p class="subtle">CGPA: 3.89</p></div>
+          </article>
+          <article class="timeline-card">
+            <div class="timeline-date">SPM</div>
+            <div><h3>Sijil Pelajaran Malaysia</h3><p>STEM A stream</p></div>
+          </article>
+          <article class="timeline-card">
+            <div class="timeline-date">Language</div>
+            <div><h3>Malaysian University English Test (MUET)</h3><p>Band 3.5</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Practical experience</div>
+          <h2>Work experience</h2>
+          <p class="section-intro">Different roles that have given me practical experience in service, operations and customer interaction.</p>
+        </div>
+        <div class="experience-grid">
+          <article class="experience-card">
+            <div class="number">01 / SERVICE</div>
+            <h3>Restaurant Waiter</h3>
+            <p>Supported restaurant service and assisted customers in a food-service environment.</p>
+          </article>
+          <article class="experience-card">
+            <div class="number">02 / OPERATIONS</div>
+            <h3>Durian Factory Worker</h3>
+            <p>Gained practical experience working in a factory environment.</p>
+          </article>
+          <article class="experience-card">
+            <div class="number">03 / RETAIL</div>
+            <h3>Hardware Store Counter Assistant</h3>
+            <p>Gained experience assisting customers and handling counter operations in a hardware store.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="strengths" style="background:#edf2f8">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">What I bring</div>
+          <h2>Core strengths</h2>
+          <p class="section-intro">Strengths reflected in my study and practical work experience.</p>
+        </div>
+        <div class="strengths">
+          <span class="chip">Customer Service</span>
+          <span class="chip">Adaptability</span>
+          <span class="chip">Teamwork</span>
+          <span class="chip">Willingness to Learn</span>
+          <span class="chip">Practical Work Experience</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Let's connect</div>
+          <h2>Get in touch</h2>
+          <p class="section-intro">Thank you for visiting my portfolio. Feel free to contact me for opportunities, collaboration or further information.</p>
+        </div>
+        <div class="contact-card">
+          <div class="contact-details">
+            <div><strong>Email</strong><a href="mailto:ahmadfirdausos@gmail.com">ahmadfirdausos@gmail.com</a></div>
+            <div><strong>Phone</strong><a href="tel:+60185013802">018-501 3802</a></div>
+            <div><strong>University</strong>Universiti Teknikal Malaysia Melaka</div>
+          </div>
+          <a class="btn btn-primary" href="mailto:ahmadfirdausos@gmail.com">Email me</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> Ahmad Firdaus. All rights reserved.</span>
+      <span>Designed with purpose.</span>
+    </div>
+  </footer>
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
+```[cite: 1, 2]
